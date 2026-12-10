@@ -3,9 +3,8 @@ Description=Local OBS music widget
 
 [Service]
 Type=simple
-WorkingDirectory=%h/Documents/github/amuse-local-widget
-# %a is systemd's architecture name: bin/x86-64 or bin/arm64.
-ExecStart=%h/Documents/github/amuse-local-widget/bin/%a/amuse-widget
+# WorkingDirectory and ExecStart point at the checkout; systemd/install-service.sh
+# (or obs-setup's games/setup-service.fish) writes them in a drop-in.
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true

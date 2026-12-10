@@ -15,9 +15,11 @@ toolchain is needed to run it.
 ## Start
 
 Runs locally through `bin/<arch>/amuse-widget`, while the included `amuse-widget.service` systemd unit allows automatic background startup.
+The repository can live in any directory.
+
+From the project directory:
 
 ```sh
-cd ~/Documents/github/amuse-local-widget
 ./bin/x86-64/amuse-widget   # or ./bin/arm64/amuse-widget
 ```
 
@@ -31,22 +33,24 @@ http://127.0.0.1:8765
 
 ## Systemd service
 
-The `systemd/` directory contains the `amuse-widget.service` user unit.
-It expects the repository at `~/Documents/github/amuse-local-widget`; use the sibling-aware installer from `obs-setup/games/setup-service.fish` to generate a local systemd override automatically if your checkout is elsewhere.
+The `systemd/` directory contains the `amuse-widget.service` user unit and
+`install-service.sh`, which installs it for the current user with a drop-in
+pointing at this checkout, then enables and restarts it.
+
+From the project directory:
 
 ```sh
-mkdir -p ~/.config/systemd/user
-cp ~/Documents/github/amuse-local-widget/systemd/amuse-widget.service ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now amuse-widget.service
+sh systemd/install-service.sh
 ```
+
+Do not use `sudo`: MPRIS requires the desktop user's D-Bus session.
 
 ## Files
 
 * `src/` — local HTTP server providing track metadata (Rust)
 * `bin/<arch>/amuse-widget` — the server, built from `src/` by CI
 * `index.html` — OBS overlay/widget UI
-* `systemd/amuse-widget.service` — optional background autostart service
+* `systemd/amuse-widget.service`, `systemd/install-service.sh` — optional background autostart service
 
 ## Uses
 
@@ -94,19 +98,10 @@ Then restart with `systemctl --user restart amuse-widget.service`.
 ### Moving the repository
 
 If the repository is moved, an existing systemd service still points at the old
-`WorkingDirectory` and fails with `status=200/CHDIR`. When both repositories
-are next to each other in `~/Documents/github/`, the recommended fix is:
-
-```fish
-cd ~/Documents/github/obs-setup
-fish ./games/setup-service.fish
-```
-
-The script resolves the sibling `amuse-local-widget` directory, installs a
-`systemd --user` drop-in override (without replacing the existing service),
-reloads and restarts it. Do not use `sudo`: MPRIS requires the desktop
-user's D-Bus session. For a standalone checkout, adjust the user unit's paths
-and run `systemctl --user daemon-reload` followed by a restart.
+`WorkingDirectory` and fails with `status=200/CHDIR`. Run
+`sh systemd/install-service.sh` again from the new location. When
+[obs-setup](https://github.com/ajsem1337/obs-setup) sits next to this
+repository, its `games/setup-service.fish` does the same.
 
 The progress bar uses the player's reported position and duration. It freezes
 on pause. When timing is unavailable, it shows an indeterminate bar. Long track
@@ -153,9 +148,13 @@ node --test tests/widget.test.cjs
 The binaries in `bin/` are built by CI in the pinned container from
 [`ci/build.Dockerfile`](ci/build.Dockerfile). After changing `src/`, `Cargo.lock`
 or that image, commit the `amuse-widget-*` and `THIRD-PARTY-LICENSES` artifacts
-from the Tests workflow; CI fails until the bundled files match. Dependency
-licenses are in [`bin/THIRD-PARTY-LICENSES.txt`](bin/THIRD-PARTY-LICENSES.txt).
+from the Tests workflow; CI fails until the bundled files match.
 The previous Python server is on the `legacy-python` branch.
+
+## License
+
+MIT — [LICENSE](LICENSE). Dependency licenses are in
+[`bin/THIRD-PARTY-LICENSES.txt`](bin/THIRD-PARTY-LICENSES.txt).
 
 ---
 
