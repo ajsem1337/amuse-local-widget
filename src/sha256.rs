@@ -24,13 +24,12 @@ pub fn hex(data: &[u8]) -> String {
         tail.push(0);
     }
     tail.extend_from_slice(&bits.to_be_bytes());
-    for block in data[..data.len() - data.len() % 64]
-        .chunks_exact(64)
-        .chain(tail.chunks_exact(64))
-    {
+    let (blocks, _) = data.as_chunks::<64>();
+    let (tail_blocks, _) = tail.as_chunks::<64>();
+    for block in blocks.iter().chain(tail_blocks) {
         let mut w = [0u32; 64];
-        for (word, bytes) in w.iter_mut().zip(block.chunks_exact(4)) {
-            *word = u32::from_be_bytes(bytes.try_into().expect("four bytes"));
+        for (word, bytes) in w.iter_mut().zip(block.as_chunks::<4>().0) {
+            *word = u32::from_be_bytes(*bytes);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
