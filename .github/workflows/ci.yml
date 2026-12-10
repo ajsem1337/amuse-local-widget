@@ -5,18 +5,92 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  rust:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: ['3.11', '3.14', '3.15']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python }}
+      - name: D-Bus for the MPRIS integration test
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes dbus
+      - name: Format, lint and tests
+        run: |
+          rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt clippy
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
+  widget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: python -m unittest discover -s tests -v
       - run: node --test tests/widget.test.cjs
+
+  # The repository ships static servers so users need no Rust toolchain.
+  # Each must be exactly what the pinned container builds from this commit.
+  server:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86-64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build in the pinned container
+        run: |
+          docker build --quiet --tag amuse-build --file ci/build.Dockerfile ci
+          docker run --rm --volume "$PWD:/src" amuse-build cargo build --locked --release
+      - name: Static and serving
+        run: |
+          built=target/release/amuse-widget
+          file "$built" | tee /dev/stderr | grep -Eq 'static(-pie)? linked|statically linked'
+          "$built" & server=$!
+          for _ in $(seq 1 50); do curl -fs -o /dev/null http://127.0.0.1:8765/ && break; sleep 0.1; done
+          curl -fs http://127.0.0.1:8765/metadata | grep -q '"status":"Stopped"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: attacker.test' http://127.0.0.1:8765/metadata)" = 403
+          kill "$server"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: amuse-widget-${{ matrix.arch }}
+          path: target/release/amuse-widget
+          if-no-files-found: ignore
+      - name: Bundled server matches this source
+        run: |
+          sha256sum target/release/amuse-widget bin/${{ matrix.arch }}/amuse-widget
+          if ! cmp target/release/amuse-widget bin/${{ matrix.arch }}/amuse-widget; then
+            echo "::error::bin/${{ matrix.arch }}/amuse-widget is not built from this commit; commit the amuse-widget-${{ matrix.arch }} artifact"
+            exit 1
+          fi
+          test -x bin/${{ matrix.arch }}/amuse-widget
+
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Third-party licenses
+        run: |
+          set -eu
+          cargo install --locked cargo-about --version 0.9.3 --features cli
+          cargo about generate --locked --fail --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl \
+            -o THIRD-PARTY-LICENSES.txt about.hbs
+          if grep -n MISSING-LICENSE-FILE THIRD-PARTY-LICENSES.txt; then exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: THIRD-PARTY-LICENSES
+          path: THIRD-PARTY-LICENSES.txt
+          if-no-files-found: ignore
+      - name: Bundled notices match the dependencies
+        run: |
+          if ! cmp THIRD-PARTY-LICENSES.txt bin/THIRD-PARTY-LICENSES.txt; then
+            echo "::error::bin/THIRD-PARTY-LICENSES.txt is outdated; commit the THIRD-PARTY-LICENSES artifact"
+            exit 1
+          fi

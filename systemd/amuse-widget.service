@@ -4,7 +4,8 @@ Description=Local OBS music widget
 [Service]
 Type=simple
 WorkingDirectory=%h/Documents/github/amuse-local-widget
-ExecStart=/usr/bin/python3 %h/Documents/github/amuse-local-widget/server.py
+# %a is systemd's architecture name: bin/x86-64 or bin/arm64.
+ExecStart=%h/Documents/github/amuse-local-widget/bin/%a/amuse-widget
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
