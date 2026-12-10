@@ -1,0 +1,6 @@
+# cargo-about 0.9.3: CI writes bin/THIRD-PARTY-LICENSES.txt from about.hbs.
+# Only licenses listed here may ship; `--fail` stops the build otherwise.
+accepted = ["MIT", "Unicode-3.0"]
+ignore-build-dependencies = false
+ignore-dev-dependencies = true
+private = { ignore = true }

@@ -3,8 +3,8 @@ Description=Local OBS music widget
 
 [Service]
 Type=simple
-WorkingDirectory=%h/Documents/github/amuse-local-widget
-ExecStart=/usr/bin/python3 %h/Documents/github/amuse-local-widget/server.py
+# WorkingDirectory and ExecStart point at the checkout; systemd/install-service.sh
+# (or obs-setup's games/setup-service.fish) writes them in a drop-in.
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
