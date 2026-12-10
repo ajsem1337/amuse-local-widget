@@ -2,7 +2,7 @@
 name = "amuse-local-widget"
 version = "2.0.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "Local Now Playing widget for OBS on Linux, fed by MPRIS over D-Bus"
 repository = "https://github.com/ajsem1337/amuse-local-widget"
 license = "MIT"
