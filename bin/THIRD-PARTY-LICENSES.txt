@@ -38,41 +38,6 @@ SOFTWARE.
 ================================================================================
 MIT License (MIT)
 Used by:
-- socket2 0.6.5 <https://github.com/rust-lang/socket2>
-  Authors: Alex Crichton <alex@alexcrichton.com>, Thomas de Zeeuw <thomasdezeeuw@gmail.com>
---------------------------------------------------------------------------------
-
-
-Copyright (c) 2014 Alex Crichton
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-
-================================================================================
-MIT License (MIT)
-Used by:
 - bitflags 2.13.2 <https://github.com/bitflags/bitflags>
   Authors: The Rust Project Developers
 --------------------------------------------------------------------------------
@@ -108,8 +73,7 @@ DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License (MIT)
 Used by:
-- uuid 1.26.1 <https://github.com/uuid-rs/uuid>
-  Authors: Ashley Mannix<ashleymannix@live.com.au>, Dylan DPC<dylan.dpc@gmail.com>, Hunar Roop Kahlon<hunar.roop@gmail.com>
+- uuid 1.29.3 <https://github.com/uuid-rs/uuid>
 --------------------------------------------------------------------------------
 
 
@@ -180,9 +144,9 @@ DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License (MIT)
 Used by:
-- zbus 6.6.0 <https://github.com/z-galaxy/zbus/>
+- zbus 6.8.0 <https://github.com/z-galaxy/zbus/>
   Authors: Zeeshan Ali Khan <zeeshanak@gnome.org>
-- zbus_macros 6.6.0 <https://github.com/z-galaxy/zbus/>
+- zbus_macros 6.8.0 <https://github.com/z-galaxy/zbus/>
   Authors: Marc-André Lureau <marcandre.lureau@redhat.com>, Zeeshan Ali Khan <zeeshanak@gnome.org>
 - zbus_utils 6.2.0 <https://github.com/z-galaxy/zbus/>
   Authors: Zeeshan Ali Khan <zeeshanak@gnome.org>, turbocooler <turbocooler@cocaine.ninja>
@@ -254,7 +218,42 @@ DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License (MIT)
 Used by:
-- zruntime 0.2.4 <https://github.com/z-galaxy/zruntime>
+- zocket 0.2.1 <https://github.com/z-galaxy/zocket>
+  Authors: Zeeshan Ali Khan <zeenix@gmail.com>
+--------------------------------------------------------------------------------
+
+
+Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+================================================================================
+MIT License (MIT)
+Used by:
+- zruntime 0.2.5 <https://github.com/z-galaxy/zruntime>
   Authors: Zeeshan Ali Khan <zeeshanak@gnome.org>
 --------------------------------------------------------------------------------
 
@@ -295,7 +294,7 @@ Copyright (c) 2020 Yoshua Wuyts, Stjepan Glavina & Zeeshan Ali Khan
 ================================================================================
 MIT License (MIT)
 Used by:
-- libc 0.2.191 <https://github.com/rust-lang/libc>
+- libc 0.2.192 <https://github.com/rust-lang/libc>
 --------------------------------------------------------------------------------
 
 
@@ -335,8 +334,6 @@ Used by:
   Authors: Zeeshan Ali Khan <zeenix@gmail.com>
 - itoa 1.0.19 <https://github.com/dtolnay/itoa>
   Authors: David Tolnay <dtolnay@gmail.com>
-- linux-raw-sys 0.12.1 <https://github.com/sunfishcode/linux-raw-sys>
-  Authors: Dan Gohman <dev@sunfishcode.online>
 - ordered-stream 0.2.0 <https://github.com/danieldg/ordered-stream>
   Authors: Daniel De Graaf <code@danieldg.net>, Zeeshan Ali Khan <zeeshanak@gnome.org>
 - pin-project-lite 0.2.19 <https://github.com/taiki-e/pin-project-lite>
@@ -344,8 +341,6 @@ Used by:
   Authors: David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>
 - quote 1.0.47 <https://github.com/dtolnay/quote>
   Authors: David Tolnay <dtolnay@gmail.com>
-- rustix 1.1.6 <https://github.com/bytecodealliance/rustix>
-  Authors: Dan Gohman <dev@sunfishcode.online>, Jakub Konka <kubkon@jakubkonka.com>
 - serde 1.0.230 <https://github.com/serde-rs/serde>
   Authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
 - serde_core 1.0.230 <https://github.com/serde-rs/serde>
