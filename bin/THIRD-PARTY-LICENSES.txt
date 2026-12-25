@@ -73,7 +73,7 @@ DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License (MIT)
 Used by:
-- uuid 1.29.3 <https://github.com/uuid-rs/uuid>
+- uuid 1.30.0 <https://github.com/uuid-rs/uuid>
 --------------------------------------------------------------------------------
 
 
@@ -334,8 +334,8 @@ Used by:
   Authors: Zeeshan Ali Khan <zeenix@gmail.com>
 - itoa 1.0.19 <https://github.com/dtolnay/itoa>
   Authors: David Tolnay <dtolnay@gmail.com>
-- ordered-stream 0.2.0 <https://github.com/danieldg/ordered-stream>
-  Authors: Daniel De Graaf <code@danieldg.net>, Zeeshan Ali Khan <zeeshanak@gnome.org>
+- ordered-stream 0.2.1 <https://github.com/z-galaxy/ordered-stream>
+  Authors: Daniel De Graaf <code@danieldg.net>, Zeeshan Ali Khan <zeenix@z-gala.xyz>
 - pin-project-lite 0.2.19 <https://github.com/taiki-e/pin-project-lite>
 - proc-macro2 1.0.107 <https://github.com/dtolnay/proc-macro2>
   Authors: David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>
