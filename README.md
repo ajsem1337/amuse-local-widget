@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ajsem1337/ajsem1337/main/assets/projects/amuse-local-widget.svg" alt="Amuse local widget" width="100%" />
-</p>
+# Amuse local widget
 
 ![Made with AI](https://raw.githubusercontent.com/ajsem1337/ajsem1337/main/assets/made-with-ai.svg)
 [![CI](https://img.shields.io/github/actions/workflow/status/ajsem1337/amuse-local-widget/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=F2C9DC&label=CI&labelColor=161B22)](https://github.com/ajsem1337/amuse-local-widget/actions/workflows/ci.yml)
